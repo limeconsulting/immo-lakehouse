@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse
+import os
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import col, lit
 
@@ -36,8 +37,8 @@ def ensure_column_exists(spark: SparkSession, full_table: str, col_name: str, co
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--minio-endpoint", required=True)
-    ap.add_argument("--access-key", required=True)
-    ap.add_argument("--secret-key", required=True)
+    ap.add_argument("--access-key", default=os.environ.get("MINIO_ACCESS_KEY"))
+    ap.add_argument("--secret-key", default=os.environ.get("MINIO_SECRET_KEY"))
     ap.add_argument("--bucket", required=True)
     ap.add_argument("--nessie", required=True)
     ap.add_argument("--ref", required=True)
@@ -46,6 +47,8 @@ def main():
     ap.add_argument("--ingest-id", required=True)
     ap.add_argument("--mode", choices=["append", "overwrite_partitions"], default="append")
     args = ap.parse_args()
+    if not args.access_key or not args.secret_key:
+        ap.error("MinIO credentials missing (MINIO_ACCESS_KEY / MINIO_SECRET_KEY)")
 
     nessie_uri = args.nessie.rstrip("/")
     if not (nessie_uri.endswith("/api/v2") or nessie_uri.endswith("/api/v1")):
