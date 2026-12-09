@@ -5,134 +5,153 @@
 ![GitHub license](https://img.shields.io/github/license/limeconsulting/immo-lakehouse)
 ![GitHub stars](https://img.shields.io/github/stars/limeconsulting/immo-lakehouse)
 
-> A production-ready data product transforming French DVF data into actionable insights.
+> An open-source data product turning French DVF open data (real estate transactions) into interactive market insights, for all of metropolitan France and the overseas departments.
+
 ---
 
 ## ⚡ What you get
 
-- 📊 Interactive dashboards (Superset)
-- 📈 Price trends over time
-- 🗺️ Multi-department analysis
-- 🔎 Filtering by commune, property type, year
+- 📊 Interactive dashboards (Superset), versioned in the repository
+- 📈 Price per m² trends over time, by commune, month and property type
+- 🗺️ Analysis across **97 departments** (93 metropolitan, 4 overseas), 2021–2025
+- 🔎 Filtering by department, commune, property type and year
 
 ---
 
 ## 📸 Dashboard preview
 
-Example dashboards built on DVF data across multiple departments
+Example dashboards built on DVF data
 
-![Price evolution](docs/images/price_evolution.png)
-![Top price](docs/images/top_price.png)
-![Sales volume](docs/images/sales_volume.png)
+![Price evolution](docs/images/price_evolution.jpg)
+![Top price](docs/images/top_price.jpg)
+![Sales volume](docs/images/sales_volume.jpg)
 
 ---
 
 ## 🧱 End-to-end architecture
 
-```
-Public DVF data
-↓
-MinIO (S3 storage)
-↓
-Iceberg (table format via Nessie)
-↓
-Spark (data processing)
-↓
-ClickHouse (analytics engine)
-↓
-Superset (BI dashboard)
-```
-
-### Archictecture diagram
 ```mermaid
 flowchart LR
-    A[Public DVF Data] --> B[Ingestion]
-    B --> C[MinIO]
-    C --> D[Spark]
-    D --> E[Iceberg]
-    E --> F[ClickHouse]
-    F --> G[Superset]
-    G --> H[Insights]
+    A[Public DVF Data] --> B[Ingestion<br/>one file per year, split by department]
+    B --> C[MinIO<br/>raw CSV.gz]
+    C --> D[Spark<br/>one job per year]
+    D --> E[Iceberg Silver<br/>partitioned by dep, year, ingest]
+    E --> F[Gold Parquet<br/>price per m² by commune and month]
+    F --> G[ClickHouse]
+    G --> H[Superset]
 
     I[Nessie] -. Catalog .-> E
 ```
+
+| Layer | Technology | Content |
+|---|---|---|
+| Raw | MinIO | DVF files as downloaded, split by department |
+| Silver | Iceberg (Nessie catalog) on MinIO | Cleaned transactions |
+| Gold | Parquet on MinIO | Price per m² aggregated by commune, month and property type |
+| Serving | ClickHouse | `immo.m_price_m2_commune_month` and views for Superset |
+| BI | Superset | Dashboards and filters |
+
 ---
 
 ## 🚀 Key capabilities
 
-### Multi-department support
+### Whole-France ingestion, one year at a time
+
+The pipeline works per year: one download, one Spark job for Silver, one for Gold and one load into ClickHouse, whatever the number of departments.
 
 ```bash
-make apply DEPARTMENTS="33 40 75"
+make apply-year DEPARTMENTS=all YEARS="2021 2022 2023 2024 2025"
 ```
-→ compare multiple regions instantly
 
-### Multi-year analysis
-```bash
-YEARS="2020 2021 2022 2023 2024 2025"
-```
-→ detect long-term trends
+Reference run: 5 years, 97 departments, about 1.3 million aggregated rows in roughly 9 minutes on 8 cores and 10 GB of RAM.
 
-### End-to-end pipeline
+### Subset runs
+
 ```bash
-make apply
+make apply-year DEPARTMENTS="33 40 75" YEARS=2025
 ```
-→ ingest → transform → serve → visualize
+
+→ compare a few regions quickly, or test the pipeline on a single department before a full run
+
+### Idempotent reloads
+
+Each run is tied to an ingest id. Reloading a year replaces that year's data in ClickHouse, so a run can be repeated safely.
 
 ### 📊 Example use cases
+
 #### 🏡 Investment analysis
-```
 - Identify high-growth communes
 - Compare price per m² across regions
-```
+
 #### 🏗️ Market monitoring
-```
 - Track monthly trends
 - Detect slowdowns or spikes
-```
+
 #### 🧭 Territorial comparison
-```
 - Compare departments (urban vs coastal vs rural)
 - Analyze transaction volumes
-```
-### ⚙️ Quickstart
+
+---
+
+## ⚙️ Quickstart
+
 ```bash
-cp .env.example .env
-docker-compose up -d
-make apply DEPARTMENTS="40"
+cp .env.example .env        # fill in the secrets
+docker compose up -d
+make apply-year DEPARTMENTS=40 YEARS=2025    # small first run
 ```
+
+Then extend to the whole dataset:
+
+```bash
+make apply-year DEPARTMENTS=all YEARS="2021 2022 2023 2024 2025"
+```
+
 Access:
-```
-Superset → http://localhost:8088
-ClickHouse → http://localhost:8124
-```
-### 🔐 Enterprise-ready (by design)
-```
-- HTTPS (via reverse proxy)
-- SSO integration (OAuth / LDAP / SAML)
-- RBAC (data access control)
-- network isolation
-```
-### 💡 Positioning
 
-This is not just a data pipeline.
+```
+Superset   → http://localhost:8088
+ClickHouse → http://localhost:8124 (HTTP interface)
+```
 
-It’s a data product:
+The Superset dashboard definition lives in `superset/export/`. It can be imported on a fresh instance (create the ClickHouse tables first, then import, then re-enter the connection password).
+
+---
+
+## 🔐 Security
+
+What is in place:
+
+- Superset is bound to `127.0.0.1` and published through a reverse proxy (nginx) with HTTPS (Let's Encrypt); proxy headers and secure session cookies are enabled
+- Superset reads ClickHouse through a **read-only** user (`SELECT` on the `immo` database only)
+- Secrets come from the environment (`.env`), not from the repository
+- Published ClickHouse and MinIO ports should be filtered at the firewall to trusted addresses
+
+Possible extensions: SSO (OAuth / LDAP / SAML) and row-level access control, both supported by Superset.
+
+---
+
+## 💡 Positioning
+
+This is not just a data pipeline. It is a data product:
+
 ```
 Data → Processing → Insight → Decision
 ```
-### 🧭 Roadmap
-```bash
- - dashboard UX improvements
- - row-level security
- - additional datasets
- - deployment templates (cloud / on-prem)
-```
-### 🧠 Philosophy
-```
-Under-promise → over-deliver
-```
-### 📬 Contact
-```
-Lime Consulting
-https://www.lime-consulting.com
+
+---
+
+## 🧭 Roadmap
+
+- Persistent Nessie catalog (it currently runs in memory; Gold data and ClickHouse are not affected)
+- Declarative setup of the read-only ClickHouse user
+- Dashboard UX improvements
+- Row-level security
+- Additional datasets
+- Deployment templates (cloud / on-prem)
+
+---
+
+## 📬 Contact
+
+Lime Consulting — https://www.lime-consulting.com
