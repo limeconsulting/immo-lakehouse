@@ -1,0 +1,149 @@
+slice_name: "Cartographie temporelle des prix \u2014 Maisons"
+description: null
+certified_by: null
+certification_details: null
+viz_type: heatmap_v2
+params:
+  datasource: 2__table
+  viz_type: heatmap_v2
+  slice_id: 8
+  x_axis: annee
+  groupby: nom_commune
+  metric:
+    aggregate: AVG
+    column:
+      advanced_data_type: null
+      certification_details: null
+      certified_by: null
+      column_name: prix_m2_median_year
+      description: null
+      expression: null
+      filterable: true
+      groupby: true
+      id: 19
+      is_certified: false
+      is_dttm: false
+      python_date_format: null
+      type: FLOAT64
+      type_generic: 0
+      uuid: b570841d-6f83-4d19-9876-158d39305d84
+      verbose_name: null
+      warning_markdown: null
+    datasourceWarning: false
+    expressionType: SIMPLE
+    hasCustomLabel: true
+    label: "Prix au m\xB2 \u2014 Commune \xD7 Ann\xE9e"
+    optionName: metric_pte02a37lm_6pgfejs0jgl
+    sqlExpression: null
+  adhoc_filters:
+  - expressionType: SIMPLE
+    subject: nom_commune
+    operator: IN
+    operatorId: IN
+    comparator:
+    - Soorts-Hossegor
+    - ''
+    - Capbreton
+    - Seignosse
+    - Labenne
+    - Moliets-et-Maa
+    - Messanges
+    - Soustons
+    - Dax
+    - Mont-de-Marsan
+    - Biscarrosse
+    clause: WHERE
+    sqlExpression: null
+    isExtra: false
+    isNew: false
+    datasourceWarning: false
+    filterOptionName: filter_4gd6xszwjyx_ya766am4uk9
+  - expressionType: SIMPLE
+    subject: type_local
+    operator: ==
+    operatorId: EQUALS
+    comparator: Maison
+    clause: WHERE
+    sqlExpression: null
+    isExtra: false
+    isNew: false
+    datasourceWarning: false
+    filterOptionName: filter_fxq0fyyihb_yg5xpho3tse
+  row_limit: 10000
+  sort_x_axis: alpha_asc
+  sort_y_axis: alpha_asc
+  normalize_across: heatmap
+  legend_type: continuous
+  linear_color_scheme: superset_seq_1
+  border_color:
+    a: 1
+    b: 0
+    g: 0
+    r: 0
+  xscale_interval: -1
+  yscale_interval: -1
+  left_margin: auto
+  bottom_margin: auto
+  value_bounds:
+  - null
+  - null
+  y_axis_format: SMART_NUMBER
+  x_axis_time_format: smart_date
+  show_legend: true
+  show_percentage: false
+  show_values: true
+  normalized: true
+  extra_form_data: {}
+  dashboards:
+  - 1
+query_context: "{\"datasource\":{\"id\":2,\"type\":\"table\"},\"force\":false,\"queries\"\
+  :[{\"filters\":[{\"col\":\"nom_commune\",\"op\":\"IN\",\"val\":[\"Soorts-Hossegor\"\
+  ,\"\",\"Capbreton\",\"Seignosse\",\"Labenne\",\"Moliets-et-Maa\",\"Messanges\",\"\
+  Soustons\",\"Dax\",\"Mont-de-Marsan\",\"Biscarrosse\"]},{\"col\":\"type_local\"\
+  ,\"op\":\"==\",\"val\":\"Maison\"}],\"extras\":{\"having\":\"\",\"where\":\"\"},\"\
+  applied_time_extras\":{},\"columns\":[{\"columnType\":\"BASE_AXIS\",\"sqlExpression\"\
+  :\"annee\",\"label\":\"annee\",\"expressionType\":\"SQL\",\"isColumnReference\"\
+  :true},\"nom_commune\"],\"metrics\":[{\"aggregate\":\"AVG\",\"column\":{\"advanced_data_type\"\
+  :null,\"certification_details\":null,\"certified_by\":null,\"column_name\":\"prix_m2_median_year\"\
+  ,\"description\":null,\"expression\":null,\"filterable\":true,\"groupby\":true,\"\
+  id\":19,\"is_certified\":false,\"is_dttm\":false,\"python_date_format\":null,\"\
+  type\":\"FLOAT64\",\"type_generic\":0,\"uuid\":\"b570841d-6f83-4d19-9876-158d39305d84\"\
+  ,\"verbose_name\":null,\"warning_markdown\":null},\"datasourceWarning\":false,\"\
+  expressionType\":\"SIMPLE\",\"hasCustomLabel\":true,\"label\":\"Prix au m\xB2 \u2014\
+  \ Commune \xD7 Ann\xE9e\",\"optionName\":\"metric_pte02a37lm_6pgfejs0jgl\",\"sqlExpression\"\
+  :null}],\"orderby\":[[\"annee\",true],[\"nom_commune\",true]],\"annotation_layers\"\
+  :[],\"row_limit\":10000,\"series_limit\":0,\"group_others_when_limit_reached\":false,\"\
+  order_desc\":true,\"url_params\":{},\"custom_params\":{},\"custom_form_data\":{},\"\
+  post_processing\":[{\"operation\":\"rank\",\"options\":{\"metric\":\"Prix au m\xB2\
+  \ \u2014 Commune \xD7 Ann\xE9e\"}}]}],\"form_data\":{\"datasource\":\"2__table\"\
+  ,\"viz_type\":\"heatmap_v2\",\"slice_id\":8,\"x_axis\":\"annee\",\"groupby\":\"\
+  nom_commune\",\"metric\":{\"aggregate\":\"AVG\",\"column\":{\"advanced_data_type\"\
+  :null,\"certification_details\":null,\"certified_by\":null,\"column_name\":\"prix_m2_median_year\"\
+  ,\"description\":null,\"expression\":null,\"filterable\":true,\"groupby\":true,\"\
+  id\":19,\"is_certified\":false,\"is_dttm\":false,\"python_date_format\":null,\"\
+  type\":\"FLOAT64\",\"type_generic\":0,\"uuid\":\"b570841d-6f83-4d19-9876-158d39305d84\"\
+  ,\"verbose_name\":null,\"warning_markdown\":null},\"datasourceWarning\":false,\"\
+  expressionType\":\"SIMPLE\",\"hasCustomLabel\":true,\"label\":\"Prix au m\xB2 \u2014\
+  \ Commune \xD7 Ann\xE9e\",\"optionName\":\"metric_pte02a37lm_6pgfejs0jgl\",\"sqlExpression\"\
+  :null},\"adhoc_filters\":[{\"expressionType\":\"SIMPLE\",\"subject\":\"nom_commune\"\
+  ,\"operator\":\"IN\",\"operatorId\":\"IN\",\"comparator\":[\"Soorts-Hossegor\",\"\
+  \",\"Capbreton\",\"Seignosse\",\"Labenne\",\"Moliets-et-Maa\",\"Messanges\",\"Soustons\"\
+  ,\"Dax\",\"Mont-de-Marsan\",\"Biscarrosse\"],\"clause\":\"WHERE\",\"sqlExpression\"\
+  :null,\"isExtra\":false,\"isNew\":false,\"datasourceWarning\":false,\"filterOptionName\"\
+  :\"filter_4gd6xszwjyx_ya766am4uk9\"},{\"expressionType\":\"SIMPLE\",\"subject\"\
+  :\"type_local\",\"operator\":\"==\",\"operatorId\":\"EQUALS\",\"comparator\":\"\
+  Maison\",\"clause\":\"WHERE\",\"sqlExpression\":null,\"isExtra\":false,\"isNew\"\
+  :false,\"datasourceWarning\":false,\"filterOptionName\":\"filter_fxq0fyyihb_yg5xpho3tse\"\
+  }],\"row_limit\":10000,\"sort_x_axis\":\"alpha_asc\",\"sort_y_axis\":\"alpha_asc\"\
+  ,\"normalize_across\":\"heatmap\",\"legend_type\":\"continuous\",\"linear_color_scheme\"\
+  :\"superset_seq_1\",\"border_color\":{\"a\":1,\"b\":0,\"g\":0,\"r\":0},\"xscale_interval\"\
+  :-1,\"yscale_interval\":-1,\"left_margin\":\"auto\",\"bottom_margin\":\"auto\",\"\
+  value_bounds\":[null,null],\"y_axis_format\":\"SMART_NUMBER\",\"x_axis_time_format\"\
+  :\"smart_date\",\"show_legend\":true,\"show_percentage\":false,\"show_values\":true,\"\
+  normalized\":true,\"extra_form_data\":{},\"dashboards\":[1],\"force\":false,\"result_format\"\
+  :\"json\",\"result_type\":\"full\"},\"result_format\":\"json\",\"result_type\":\"\
+  full\"}"
+cache_timeout: null
+uuid: 177d9268-02d8-4650-b3c0-c0672b54cde9
+version: 1.0.0
+dataset_uuid: aef1f1d5-850b-44b5-9b27-9e9396bf7a06
