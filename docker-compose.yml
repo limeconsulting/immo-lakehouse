@@ -98,7 +98,7 @@ services:
       SUPERSET_ADMIN_EMAIL: ${SUPERSET_ADMIN_EMAIL}
       SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD}
     ports:
-      - "8088:8088"
+      - "127.0.0.1:8088:8088"
     volumes:
       - superset-home:/app/superset_home
     command: >
