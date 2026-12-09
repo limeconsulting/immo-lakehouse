@@ -37,6 +37,7 @@ services:
       QUARKUS_DATASOURCE_POSTGRESQL_PASSWORD: "${NESSIE_DB_PASSWORD}"
     ports:
       - "19120:19120"
+      - "127.0.0.1:9000:9000"
     networks: [lake-net]
 
   spark:
