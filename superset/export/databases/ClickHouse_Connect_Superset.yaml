@@ -1,5 +1,5 @@
 database_name: ClickHouse Connect (Superset)
-sqlalchemy_uri: clickhousedb+connect://immo:XXXXXXXXXX@clickhouse:8123/immo
+sqlalchemy_uri: clickhousedb+connect://superset_ro:XXXXXXXXXX@clickhouse:8123/immo
 cache_timeout: null
 expose_in_sqllab: true
 allow_run_async: false

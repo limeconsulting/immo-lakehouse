@@ -407,30 +407,7 @@ metadata:
   - Appartement
   - "Local industriel. commercial ou assimil\xE9"
   - Maison
-  map_label_colors:
-    '2021': '#1FA8C9'
-    '2022': '#454E7C'
-    '2023': '#FF7F44'
-    '2024': '#666666'
-    '2025': '#5AC189'
-    SUM(nb_ventes_year): '#1FA8C9'
-    AVG(prix_m2_median_year): '#1FA8C9'
-    P75: '#1FA8C9'
-    P50: '#454E7C'
-    P25: '#5AC189'
-    Maison: '#1FA8C9'
-    Appartement: '#454E7C'
-    "Local industriel. commercial ou assimil\xE9": '#5AC189'
-    Soorts-Hossegor: '#1FA8C9'
-    Capbreton: '#454E7C'
-    Seignosse: '#5AC189'
-    Moliets-et-Maa: '#FF7F44'
-    Vieux-Boucau-les-Bains: '#666666'
-    Messanges: '#E04355'
-    Labenne: '#FCC700'
-    Saubion: '#A868B7'
-    Tosse: '#3CCCCB'
-    Ondres: '#A38F79'
+  map_label_colors: {}
   color_scheme_domain: []
   native_filter_configuration:
   - id: NATIVE_FILTER-01U-_wLTnoL4UBhWxp32P
@@ -465,11 +442,21 @@ metadata:
     scope:
       rootPath:
       - ROOT_ID
-      excluded:
-      - 1
-      - 10
+      excluded: []
     type: NATIVE_FILTER
     description: ''
+    chartsInScope:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    tabsInScope: []
   - id: NATIVE_FILTER-mlMNFeOh-VexRs9TbKAD-
     controlValues:
       enableEmptyFilter: false
@@ -497,13 +484,23 @@ metadata:
       - 10
     type: NATIVE_FILTER
     description: ''
+    chartsInScope:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    tabsInScope: []
   - id: NATIVE_FILTER-y0tEXUH8_hSTW32MsKA8L
     controlValues:
       enableEmptyFilter: false
       defaultToFirstItem: false
       creatable: true
       multiSelect: true
-      searchAllOptions: false
+      searchAllOptions: true
       inverseSelection: false
     name: Commune
     filterType: filter_select
@@ -519,9 +516,7 @@ metadata:
     scope:
       rootPath:
       - ROOT_ID
-      excluded:
-      - 1
-      - 10
+      excluded: []
     type: NATIVE_FILTER
     description: ''
   - id: NATIVE_FILTER-34w_I06Lspmdkg2Uc8PGD
@@ -551,6 +546,16 @@ metadata:
       - 10
     type: NATIVE_FILTER
     description: ''
+    chartsInScope:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    tabsInScope: []
   - id: NATIVE_FILTER-cMHgyV69wp7gdga6r8dzA
     controlValues:
       enableEmptyFilter: false
@@ -578,5 +583,15 @@ metadata:
       - 10
     type: NATIVE_FILTER
     description: ''
+    chartsInScope:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    tabsInScope: []
 theme_uuid: null
 version: 1.0.0

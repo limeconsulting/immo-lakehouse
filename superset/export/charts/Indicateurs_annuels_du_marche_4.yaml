@@ -13,7 +13,7 @@ params:
   - type_local
   temporal_columns_lookup: {}
   metrics:
-  - expressionType: SIMPLE
+  - aggregate: SUM
     column:
       advanced_data_type: null
       certification_details: null
@@ -32,13 +32,13 @@ params:
       uuid: ad24938f-448f-49cb-85c2-bca2cf73222c
       verbose_name: null
       warning_markdown: null
-    aggregate: SUM
-    sqlExpression: null
     datasourceWarning: false
+    expressionType: SIMPLE
     hasCustomLabel: true
     label: Ventes
     optionName: metric_fi5c3rujm64_8hud8zlnbth
-  - expressionType: SIMPLE
+    sqlExpression: null
+  - aggregate: AVG
     column:
       advanced_data_type: null
       certification_details: null
@@ -57,13 +57,13 @@ params:
       uuid: b570841d-6f83-4d19-9876-158d39305d84
       verbose_name: null
       warning_markdown: null
-    aggregate: AVG
-    sqlExpression: null
     datasourceWarning: false
+    expressionType: SIMPLE
     hasCustomLabel: true
     label: "Prix m\xB2"
     optionName: metric_351d64h64nx_slg3krue9k9
-  - expressionType: SIMPLE
+    sqlExpression: null
+  - aggregate: AVG
     column:
       advanced_data_type: null
       certification_details: null
@@ -82,13 +82,13 @@ params:
       uuid: 3e1ace8d-cf15-4d23-a119-167602ed5406
       verbose_name: null
       warning_markdown: null
-    aggregate: AVG
-    sqlExpression: null
     datasourceWarning: false
+    expressionType: SIMPLE
     hasCustomLabel: true
     label: P25
     optionName: metric_11ep9908c58h_72szfub5hgg
-  - expressionType: SIMPLE
+    sqlExpression: null
+  - aggregate: AVG
     column:
       advanced_data_type: null
       certification_details: null
@@ -107,16 +107,30 @@ params:
       uuid: edf01bec-b18b-43e7-a27e-dfa7a782f559
       verbose_name: null
       warning_markdown: null
-    aggregate: AVG
-    sqlExpression: null
     datasourceWarning: false
+    expressionType: SIMPLE
     hasCustomLabel: true
     label: P75
     optionName: metric_awrjpe9esub_yswtb1jn85n
+    sqlExpression: null
   all_columns: []
   percent_metrics: []
-  adhoc_filters: []
+  adhoc_filters:
+  - expressionType: SIMPLE
+    subject: type_local
+    operator: IN
+    operatorId: IN
+    comparator:
+    - Maison
+    clause: WHERE
+    sqlExpression: null
+    isExtra: false
+    isNew: false
+    datasourceWarning: false
+    filterOptionName: filter_ssjjx3ofni_rxiqzone2j
   order_by_cols: []
+  order_desc: true
+  server_page_length: 10
   row_limit: 100
   percent_metric_calculation: row_limit
   table_timestamp_format: smart_date
@@ -129,81 +143,88 @@ params:
   dashboards:
   - 1
 query_context: "{\"datasource\":{\"id\":2,\"type\":\"table\"},\"force\":false,\"queries\"\
-  :[{\"filters\":[],\"extras\":{\"having\":\"\",\"where\":\"\"},\"applied_time_extras\"\
-  :{},\"columns\":[\"annee\",\"type_local\"],\"metrics\":[{\"expressionType\":\"SIMPLE\"\
-  ,\"column\":{\"advanced_data_type\":null,\"certification_details\":null,\"certified_by\"\
-  :null,\"column_name\":\"nb_ventes_year\",\"description\":null,\"expression\":null,\"\
-  filterable\":true,\"groupby\":true,\"id\":18,\"is_certified\":false,\"is_dttm\"\
-  :false,\"python_date_format\":null,\"type\":\"UINT64\",\"type_generic\":0,\"uuid\"\
-  :\"ad24938f-448f-49cb-85c2-bca2cf73222c\",\"verbose_name\":null,\"warning_markdown\"\
-  :null},\"aggregate\":\"SUM\",\"sqlExpression\":null,\"datasourceWarning\":false,\"\
-  hasCustomLabel\":true,\"label\":\"Ventes\",\"optionName\":\"metric_fi5c3rujm64_8hud8zlnbth\"\
-  },{\"expressionType\":\"SIMPLE\",\"column\":{\"advanced_data_type\":null,\"certification_details\"\
-  :null,\"certified_by\":null,\"column_name\":\"prix_m2_median_year\",\"description\"\
-  :null,\"expression\":null,\"filterable\":true,\"groupby\":true,\"id\":19,\"is_certified\"\
-  :false,\"is_dttm\":false,\"python_date_format\":null,\"type\":\"FLOAT64\",\"type_generic\"\
-  :0,\"uuid\":\"b570841d-6f83-4d19-9876-158d39305d84\",\"verbose_name\":null,\"warning_markdown\"\
-  :null},\"aggregate\":\"AVG\",\"sqlExpression\":null,\"datasourceWarning\":false,\"\
-  hasCustomLabel\":true,\"label\":\"Prix m\xB2\",\"optionName\":\"metric_351d64h64nx_slg3krue9k9\"\
-  },{\"expressionType\":\"SIMPLE\",\"column\":{\"advanced_data_type\":null,\"certification_details\"\
-  :null,\"certified_by\":null,\"column_name\":\"prix_m2_p25_year\",\"description\"\
-  :null,\"expression\":null,\"filterable\":true,\"groupby\":true,\"id\":20,\"is_certified\"\
-  :false,\"is_dttm\":false,\"python_date_format\":null,\"type\":\"FLOAT64\",\"type_generic\"\
-  :0,\"uuid\":\"3e1ace8d-cf15-4d23-a119-167602ed5406\",\"verbose_name\":null,\"warning_markdown\"\
-  :null},\"aggregate\":\"AVG\",\"sqlExpression\":null,\"datasourceWarning\":false,\"\
-  hasCustomLabel\":true,\"label\":\"P25\",\"optionName\":\"metric_11ep9908c58h_72szfub5hgg\"\
-  },{\"expressionType\":\"SIMPLE\",\"column\":{\"advanced_data_type\":null,\"certification_details\"\
-  :null,\"certified_by\":null,\"column_name\":\"prix_m2_p75_year\",\"description\"\
-  :null,\"expression\":null,\"filterable\":true,\"groupby\":true,\"id\":21,\"is_certified\"\
-  :false,\"is_dttm\":false,\"python_date_format\":null,\"type\":\"FLOAT64\",\"type_generic\"\
-  :0,\"uuid\":\"edf01bec-b18b-43e7-a27e-dfa7a782f559\",\"verbose_name\":null,\"warning_markdown\"\
-  :null},\"aggregate\":\"AVG\",\"sqlExpression\":null,\"datasourceWarning\":false,\"\
-  hasCustomLabel\":true,\"label\":\"P75\",\"optionName\":\"metric_awrjpe9esub_yswtb1jn85n\"\
-  }],\"orderby\":[[{\"expressionType\":\"SIMPLE\",\"column\":{\"advanced_data_type\"\
+  :[{\"filters\":[{\"col\":\"type_local\",\"op\":\"IN\",\"val\":[\"Maison\"]}],\"\
+  extras\":{\"having\":\"\",\"where\":\"\"},\"applied_time_extras\":{},\"columns\"\
+  :[\"annee\",\"type_local\"],\"metrics\":[{\"aggregate\":\"SUM\",\"column\":{\"advanced_data_type\"\
   :null,\"certification_details\":null,\"certified_by\":null,\"column_name\":\"nb_ventes_year\"\
   ,\"description\":null,\"expression\":null,\"filterable\":true,\"groupby\":true,\"\
   id\":18,\"is_certified\":false,\"is_dttm\":false,\"python_date_format\":null,\"\
   type\":\"UINT64\",\"type_generic\":0,\"uuid\":\"ad24938f-448f-49cb-85c2-bca2cf73222c\"\
-  ,\"verbose_name\":null,\"warning_markdown\":null},\"aggregate\":\"SUM\",\"sqlExpression\"\
-  :null,\"datasourceWarning\":false,\"hasCustomLabel\":true,\"label\":\"Ventes\",\"\
-  optionName\":\"metric_fi5c3rujm64_8hud8zlnbth\"},false]],\"annotation_layers\":[],\"\
-  row_limit\":100,\"series_limit\":0,\"group_others_when_limit_reached\":false,\"\
+  ,\"verbose_name\":null,\"warning_markdown\":null},\"datasourceWarning\":false,\"\
+  expressionType\":\"SIMPLE\",\"hasCustomLabel\":true,\"label\":\"Ventes\",\"optionName\"\
+  :\"metric_fi5c3rujm64_8hud8zlnbth\",\"sqlExpression\":null},{\"aggregate\":\"AVG\"\
+  ,\"column\":{\"advanced_data_type\":null,\"certification_details\":null,\"certified_by\"\
+  :null,\"column_name\":\"prix_m2_median_year\",\"description\":null,\"expression\"\
+  :null,\"filterable\":true,\"groupby\":true,\"id\":19,\"is_certified\":false,\"is_dttm\"\
+  :false,\"python_date_format\":null,\"type\":\"FLOAT64\",\"type_generic\":0,\"uuid\"\
+  :\"b570841d-6f83-4d19-9876-158d39305d84\",\"verbose_name\":null,\"warning_markdown\"\
+  :null},\"datasourceWarning\":false,\"expressionType\":\"SIMPLE\",\"hasCustomLabel\"\
+  :true,\"label\":\"Prix m\xB2\",\"optionName\":\"metric_351d64h64nx_slg3krue9k9\"\
+  ,\"sqlExpression\":null},{\"aggregate\":\"AVG\",\"column\":{\"advanced_data_type\"\
+  :null,\"certification_details\":null,\"certified_by\":null,\"column_name\":\"prix_m2_p25_year\"\
+  ,\"description\":null,\"expression\":null,\"filterable\":true,\"groupby\":true,\"\
+  id\":20,\"is_certified\":false,\"is_dttm\":false,\"python_date_format\":null,\"\
+  type\":\"FLOAT64\",\"type_generic\":0,\"uuid\":\"3e1ace8d-cf15-4d23-a119-167602ed5406\"\
+  ,\"verbose_name\":null,\"warning_markdown\":null},\"datasourceWarning\":false,\"\
+  expressionType\":\"SIMPLE\",\"hasCustomLabel\":true,\"label\":\"P25\",\"optionName\"\
+  :\"metric_11ep9908c58h_72szfub5hgg\",\"sqlExpression\":null},{\"aggregate\":\"AVG\"\
+  ,\"column\":{\"advanced_data_type\":null,\"certification_details\":null,\"certified_by\"\
+  :null,\"column_name\":\"prix_m2_p75_year\",\"description\":null,\"expression\":null,\"\
+  filterable\":true,\"groupby\":true,\"id\":21,\"is_certified\":false,\"is_dttm\"\
+  :false,\"python_date_format\":null,\"type\":\"FLOAT64\",\"type_generic\":0,\"uuid\"\
+  :\"edf01bec-b18b-43e7-a27e-dfa7a782f559\",\"verbose_name\":null,\"warning_markdown\"\
+  :null},\"datasourceWarning\":false,\"expressionType\":\"SIMPLE\",\"hasCustomLabel\"\
+  :true,\"label\":\"P75\",\"optionName\":\"metric_awrjpe9esub_yswtb1jn85n\",\"sqlExpression\"\
+  :null}],\"orderby\":[[{\"aggregate\":\"SUM\",\"column\":{\"advanced_data_type\"\
+  :null,\"certification_details\":null,\"certified_by\":null,\"column_name\":\"nb_ventes_year\"\
+  ,\"description\":null,\"expression\":null,\"filterable\":true,\"groupby\":true,\"\
+  id\":18,\"is_certified\":false,\"is_dttm\":false,\"python_date_format\":null,\"\
+  type\":\"UINT64\",\"type_generic\":0,\"uuid\":\"ad24938f-448f-49cb-85c2-bca2cf73222c\"\
+  ,\"verbose_name\":null,\"warning_markdown\":null},\"datasourceWarning\":false,\"\
+  expressionType\":\"SIMPLE\",\"hasCustomLabel\":true,\"label\":\"Ventes\",\"optionName\"\
+  :\"metric_fi5c3rujm64_8hud8zlnbth\",\"sqlExpression\":null},false]],\"annotation_layers\"\
+  :[],\"row_limit\":100,\"series_limit\":0,\"group_others_when_limit_reached\":false,\"\
   order_desc\":true,\"url_params\":{},\"custom_params\":{},\"custom_form_data\":{},\"\
   post_processing\":[],\"time_offsets\":[]}],\"form_data\":{\"datasource\":\"2__table\"\
   ,\"viz_type\":\"table\",\"slice_id\":4,\"query_mode\":\"aggregate\",\"groupby\"\
-  :[\"annee\",\"type_local\"],\"temporal_columns_lookup\":{},\"metrics\":[{\"expressionType\"\
-  :\"SIMPLE\",\"column\":{\"advanced_data_type\":null,\"certification_details\":null,\"\
+  :[\"annee\",\"type_local\"],\"temporal_columns_lookup\":{},\"metrics\":[{\"aggregate\"\
+  :\"SUM\",\"column\":{\"advanced_data_type\":null,\"certification_details\":null,\"\
   certified_by\":null,\"column_name\":\"nb_ventes_year\",\"description\":null,\"expression\"\
   :null,\"filterable\":true,\"groupby\":true,\"id\":18,\"is_certified\":false,\"is_dttm\"\
   :false,\"python_date_format\":null,\"type\":\"UINT64\",\"type_generic\":0,\"uuid\"\
   :\"ad24938f-448f-49cb-85c2-bca2cf73222c\",\"verbose_name\":null,\"warning_markdown\"\
-  :null},\"aggregate\":\"SUM\",\"sqlExpression\":null,\"datasourceWarning\":false,\"\
-  hasCustomLabel\":true,\"label\":\"Ventes\",\"optionName\":\"metric_fi5c3rujm64_8hud8zlnbth\"\
-  },{\"expressionType\":\"SIMPLE\",\"column\":{\"advanced_data_type\":null,\"certification_details\"\
-  :null,\"certified_by\":null,\"column_name\":\"prix_m2_median_year\",\"description\"\
-  :null,\"expression\":null,\"filterable\":true,\"groupby\":true,\"id\":19,\"is_certified\"\
-  :false,\"is_dttm\":false,\"python_date_format\":null,\"type\":\"FLOAT64\",\"type_generic\"\
-  :0,\"uuid\":\"b570841d-6f83-4d19-9876-158d39305d84\",\"verbose_name\":null,\"warning_markdown\"\
-  :null},\"aggregate\":\"AVG\",\"sqlExpression\":null,\"datasourceWarning\":false,\"\
-  hasCustomLabel\":true,\"label\":\"Prix m\xB2\",\"optionName\":\"metric_351d64h64nx_slg3krue9k9\"\
-  },{\"expressionType\":\"SIMPLE\",\"column\":{\"advanced_data_type\":null,\"certification_details\"\
-  :null,\"certified_by\":null,\"column_name\":\"prix_m2_p25_year\",\"description\"\
-  :null,\"expression\":null,\"filterable\":true,\"groupby\":true,\"id\":20,\"is_certified\"\
+  :null},\"datasourceWarning\":false,\"expressionType\":\"SIMPLE\",\"hasCustomLabel\"\
+  :true,\"label\":\"Ventes\",\"optionName\":\"metric_fi5c3rujm64_8hud8zlnbth\",\"\
+  sqlExpression\":null},{\"aggregate\":\"AVG\",\"column\":{\"advanced_data_type\"\
+  :null,\"certification_details\":null,\"certified_by\":null,\"column_name\":\"prix_m2_median_year\"\
+  ,\"description\":null,\"expression\":null,\"filterable\":true,\"groupby\":true,\"\
+  id\":19,\"is_certified\":false,\"is_dttm\":false,\"python_date_format\":null,\"\
+  type\":\"FLOAT64\",\"type_generic\":0,\"uuid\":\"b570841d-6f83-4d19-9876-158d39305d84\"\
+  ,\"verbose_name\":null,\"warning_markdown\":null},\"datasourceWarning\":false,\"\
+  expressionType\":\"SIMPLE\",\"hasCustomLabel\":true,\"label\":\"Prix m\xB2\",\"\
+  optionName\":\"metric_351d64h64nx_slg3krue9k9\",\"sqlExpression\":null},{\"aggregate\"\
+  :\"AVG\",\"column\":{\"advanced_data_type\":null,\"certification_details\":null,\"\
+  certified_by\":null,\"column_name\":\"prix_m2_p25_year\",\"description\":null,\"\
+  expression\":null,\"filterable\":true,\"groupby\":true,\"id\":20,\"is_certified\"\
   :false,\"is_dttm\":false,\"python_date_format\":null,\"type\":\"FLOAT64\",\"type_generic\"\
   :0,\"uuid\":\"3e1ace8d-cf15-4d23-a119-167602ed5406\",\"verbose_name\":null,\"warning_markdown\"\
-  :null},\"aggregate\":\"AVG\",\"sqlExpression\":null,\"datasourceWarning\":false,\"\
-  hasCustomLabel\":true,\"label\":\"P25\",\"optionName\":\"metric_11ep9908c58h_72szfub5hgg\"\
-  },{\"expressionType\":\"SIMPLE\",\"column\":{\"advanced_data_type\":null,\"certification_details\"\
+  :null},\"datasourceWarning\":false,\"expressionType\":\"SIMPLE\",\"hasCustomLabel\"\
+  :true,\"label\":\"P25\",\"optionName\":\"metric_11ep9908c58h_72szfub5hgg\",\"sqlExpression\"\
+  :null},{\"aggregate\":\"AVG\",\"column\":{\"advanced_data_type\":null,\"certification_details\"\
   :null,\"certified_by\":null,\"column_name\":\"prix_m2_p75_year\",\"description\"\
   :null,\"expression\":null,\"filterable\":true,\"groupby\":true,\"id\":21,\"is_certified\"\
   :false,\"is_dttm\":false,\"python_date_format\":null,\"type\":\"FLOAT64\",\"type_generic\"\
   :0,\"uuid\":\"edf01bec-b18b-43e7-a27e-dfa7a782f559\",\"verbose_name\":null,\"warning_markdown\"\
-  :null},\"aggregate\":\"AVG\",\"sqlExpression\":null,\"datasourceWarning\":false,\"\
-  hasCustomLabel\":true,\"label\":\"P75\",\"optionName\":\"metric_awrjpe9esub_yswtb1jn85n\"\
-  }],\"all_columns\":[],\"percent_metrics\":[],\"adhoc_filters\":[],\"order_by_cols\"\
-  :[],\"row_limit\":100,\"percent_metric_calculation\":\"row_limit\",\"table_timestamp_format\"\
-  :\"smart_date\",\"allow_render_html\":true,\"show_cell_bars\":true,\"color_pn\"\
-  :true,\"comparison_color_scheme\":\"Green\",\"comparison_type\":\"values\",\"extra_form_data\"\
+  :null},\"datasourceWarning\":false,\"expressionType\":\"SIMPLE\",\"hasCustomLabel\"\
+  :true,\"label\":\"P75\",\"optionName\":\"metric_awrjpe9esub_yswtb1jn85n\",\"sqlExpression\"\
+  :null}],\"all_columns\":[],\"percent_metrics\":[],\"adhoc_filters\":[{\"expressionType\"\
+  :\"SIMPLE\",\"subject\":\"type_local\",\"operator\":\"IN\",\"operatorId\":\"IN\"\
+  ,\"comparator\":[\"Maison\"],\"clause\":\"WHERE\",\"sqlExpression\":null,\"isExtra\"\
+  :false,\"isNew\":false,\"datasourceWarning\":false,\"filterOptionName\":\"filter_ssjjx3ofni_rxiqzone2j\"\
+  }],\"order_by_cols\":[],\"order_desc\":true,\"server_page_length\":10,\"row_limit\"\
+  :100,\"percent_metric_calculation\":\"row_limit\",\"table_timestamp_format\":\"\
+  smart_date\",\"allow_render_html\":true,\"show_cell_bars\":true,\"color_pn\":true,\"\
+  comparison_color_scheme\":\"Green\",\"comparison_type\":\"values\",\"extra_form_data\"\
   :{},\"dashboards\":[1],\"force\":false,\"result_format\":\"json\",\"result_type\"\
   :\"full\"},\"result_format\":\"json\",\"result_type\":\"full\"}"
 cache_timeout: null
