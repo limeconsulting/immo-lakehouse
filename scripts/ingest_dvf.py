@@ -177,14 +177,16 @@ def main():
     ap.add_argument("--dep", required=True, type=str)
     ap.add_argument("--ingest-id", type=str, default=None, help="Stable ingest id shared across years.")
     ap.add_argument("--minio-endpoint", required=True)
-    ap.add_argument("--access-key", required=True)
-    ap.add_argument("--secret-key", required=True)
+    ap.add_argument("--access-key", default=os.environ.get("MINIO_ACCESS_KEY"))
+    ap.add_argument("--secret-key", default=os.environ.get("MINIO_SECRET_KEY"))
     ap.add_argument("--bucket", required=True)
     ap.add_argument("--url-template", type=str, default=None, help="Override DVF URL template, must include {year}.")
     ap.add_argument("--timeout", type=int, default=90)
     ap.add_argument("--retries", type=int, default=3)
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+    if not args.access_key or not args.secret_key:
+        ap.error("MinIO credentials missing: set MINIO_ACCESS_KEY / MINIO_SECRET_KEY or pass --access-key / --secret-key")
 
     dep = args.dep.strip()
     years_list = parse_years(args.year, args.years)

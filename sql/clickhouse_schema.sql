@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS immo.m_price_m2_commune_month
     prix_m2_p25 Float64,
     prix_m2_p75 Float64,
     ingest_id String DEFAULT '',
-    dep FixedString(2) DEFAULT ''
+    dep String DEFAULT ''
 )
 ENGINE = MergeTree
 PARTITION BY (annee, mois)

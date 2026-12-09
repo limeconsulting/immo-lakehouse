@@ -1,0 +1,597 @@
+dashboard_title: "DVF \u2014 Real Estate Market Intelligence"
+description: null
+css: ''
+slug: null
+certified_by: ''
+certification_details: ''
+published: true
+uuid: 02f47b11-6c12-4d2d-b4fd-322e1d54de56
+position:
+  CHART-explore-1-1:
+    children: []
+    id: CHART-explore-1-1
+    meta:
+      chartId: 1
+      height: 50
+      sliceName: "\xC9volution des prix au m\xB2 \u2014 Landes"
+      uuid: f4686ceb-c95b-4ad8-9e8a-e341fb5f47cc
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-YWswVPpkFSUYuPeNuUcMb
+    type: CHART
+  CHART-explore-10-1:
+    children: []
+    id: CHART-explore-10-1
+    meta:
+      chartId: 10
+      height: 50
+      sliceName: "Saisonnalit\xE9 mensuelle des transactions"
+      uuid: 52f93cfe-483c-426b-9ed8-851c4d357c55
+      width: 4
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-FvYy_91oOBPzh_5flY_b-
+    type: CHART
+  CHART-explore-2-1:
+    children: []
+    id: CHART-explore-2-1
+    meta:
+      chartId: 2
+      height: 50
+      sliceName: "Top 10 \u2014 Communes les plus ch\xE8res"
+      uuid: bb7a527c-daf8-4046-a1c5-04ed77954c4f
+      width: 4
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-DleWpdK4__cK98oPK1ouJ
+    type: CHART
+  CHART-explore-3-1:
+    children: []
+    id: CHART-explore-3-1
+    meta:
+      chartId: 3
+      height: 50
+      sliceName: Volume de ventes par commune
+      uuid: 808bc29b-5f52-4364-95f9-6ae7c7193e95
+      width: 4
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-DleWpdK4__cK98oPK1ouJ
+    type: CHART
+  CHART-explore-4-1:
+    children: []
+    id: CHART-explore-4-1
+    meta:
+      chartId: 4
+      height: 50
+      sliceName: "Indicateurs annuels du march\xE9"
+      uuid: f558ef01-019e-4105-958e-cdf1ba1a7e18
+      width: 4
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-DleWpdK4__cK98oPK1ouJ
+    type: CHART
+  CHART-explore-5-1:
+    children: []
+    id: CHART-explore-5-1
+    meta:
+      chartId: 5
+      height: 50
+      sliceName: "Distribution des prix \u2014 P25 / P50 / P75"
+      uuid: 2a629355-d799-4267-819f-6c4ac968d54a
+      width: 4
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-qWWnh_Nfa_Vk4rIROFp5s
+    type: CHART
+  CHART-explore-6-1:
+    children: []
+    id: CHART-explore-6-1
+    meta:
+      chartId: 6
+      height: 50
+      sliceName: "Corr\xE9lation prix / volume"
+      uuid: d6625310-5238-4e5b-aad4-ce90385bb553
+      width: 4
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-qWWnh_Nfa_Vk4rIROFp5s
+    type: CHART
+  CHART-explore-7-1:
+    children: []
+    id: CHART-explore-7-1
+    meta:
+      chartId: 7
+      height: 50
+      sliceName: "Segmentation des march\xE9s locaux"
+      uuid: 29e6d5df-0e56-486d-9dbe-3d84e24fdf6a
+      width: 4
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-qWWnh_Nfa_Vk4rIROFp5s
+    type: CHART
+  CHART-explore-8-1:
+    children: []
+    id: CHART-explore-8-1
+    meta:
+      chartId: 8
+      height: 50
+      sliceName: "Cartographie temporelle des prix \u2014 Maisons"
+      uuid: 177d9268-02d8-4650-b3c0-c0672b54cde9
+      width: 4
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-FvYy_91oOBPzh_5flY_b-
+    type: CHART
+  CHART-explore-9-1:
+    children: []
+    id: CHART-explore-9-1
+    meta:
+      chartId: 9
+      height: 50
+      sliceName: "Prix au m\xB2 \u2014 Maisons vs Appartements"
+      uuid: f9ee8ac3-2865-4597-ad10-4ac5cdcb25fb
+      width: 4
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-FvYy_91oOBPzh_5flY_b-
+    type: CHART
+  DASHBOARD_VERSION_KEY: v2
+  GRID_ID:
+    children:
+    - HEADER-XWbNtS8uKl5pb_X2C2gLf
+    - ROW-YWswVPpkFSUYuPeNuUcMb
+    - HEADER-uDe3if3qpnilgRxuVcFOk
+    - ROW-DleWpdK4__cK98oPK1ouJ
+    - HEADER-YthFlj5fBpKP4wkIRDtUw
+    - ROW-qWWnh_Nfa_Vk4rIROFp5s
+    - HEADER-jsHeQ9z23Eeq-XyfjoqeF
+    - ROW-FvYy_91oOBPzh_5flY_b-
+    id: GRID_ID
+    parents:
+    - ROOT_ID
+    type: GRID
+  HEADER-XWbNtS8uKl5pb_X2C2gLf:
+    children: []
+    id: HEADER-XWbNtS8uKl5pb_X2C2gLf
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      headerSize: MEDIUM_HEADER
+      text: "01 \u2014 MARKET OVERVIEW"
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: HEADER
+  HEADER-YthFlj5fBpKP4wkIRDtUw:
+    children: []
+    id: HEADER-YthFlj5fBpKP4wkIRDtUw
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      headerSize: MEDIUM_HEADER
+      text: "03 \u2014 MARKET STRUCTURE"
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: HEADER
+  HEADER-jsHeQ9z23Eeq-XyfjoqeF:
+    children: []
+    id: HEADER-jsHeQ9z23Eeq-XyfjoqeF
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      headerSize: MEDIUM_HEADER
+      text: "04 \u2014 MARKET DYNAMICS"
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: HEADER
+  HEADER-uDe3if3qpnilgRxuVcFOk:
+    children: []
+    id: HEADER-uDe3if3qpnilgRxuVcFOk
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      headerSize: MEDIUM_HEADER
+      text: "02 \u2014 MARKET ACTIVITY"
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: HEADER
+  HEADER_ID:
+    id: HEADER_ID
+    meta:
+      text: "DVF \u2014 Real Estate Market Intelligence"
+    type: HEADER
+  ROOT_ID:
+    children:
+    - GRID_ID
+    id: ROOT_ID
+    type: ROOT
+  ROW-DleWpdK4__cK98oPK1ouJ:
+    children:
+    - CHART-explore-2-1
+    - CHART-explore-3-1
+    - CHART-explore-4-1
+    id: ROW-DleWpdK4__cK98oPK1ouJ
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: ROW
+  ROW-FvYy_91oOBPzh_5flY_b-:
+    children:
+    - CHART-explore-8-1
+    - CHART-explore-9-1
+    - CHART-explore-10-1
+    id: ROW-FvYy_91oOBPzh_5flY_b-
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: ROW
+  ROW-YWswVPpkFSUYuPeNuUcMb:
+    children:
+    - CHART-explore-1-1
+    id: ROW-YWswVPpkFSUYuPeNuUcMb
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: ROW
+  ROW-qWWnh_Nfa_Vk4rIROFp5s:
+    children:
+    - CHART-explore-5-1
+    - CHART-explore-6-1
+    - CHART-explore-7-1
+    id: ROW-qWWnh_Nfa_Vk4rIROFp5s
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: ROW
+metadata:
+  chart_configuration:
+    '1':
+      id: 1
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+    '2':
+      id: 2
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 1
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+    '3':
+      id: 3
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 1
+        - 2
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+    '4':
+      id: 4
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 1
+        - 2
+        - 3
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+    '5':
+      id: 5
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+    '6':
+      id: 6
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 7
+        - 8
+        - 9
+        - 10
+    '9':
+      id: 9
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 10
+    '10':
+      id: 10
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+  global_chart_configuration:
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    chartsInScope:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+  color_scheme: ''
+  refresh_frequency: 0
+  expanded_slices: {}
+  label_colors: {}
+  timed_refresh_immune_slices: []
+  cross_filters_enabled: true
+  default_filters: '{}'
+  shared_label_colors:
+  - Appartement
+  - "Local industriel. commercial ou assimil\xE9"
+  - Maison
+  map_label_colors: {}
+  color_scheme_domain: []
+  native_filter_configuration:
+  - id: NATIVE_FILTER-01U-_wLTnoL4UBhWxp32P
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      creatable: true
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    name: "D\xE9partement"
+    filterType: filter_select
+    targets:
+    - column:
+        name: dep
+      datasetUuid: aef1f1d5-850b-44b5-9b27-9e9396bf7a06
+    defaultDataMask:
+      extraFormData:
+        filters:
+        - col: dep
+          op: IN
+          val:
+          - '40'
+      filterState:
+        validateMessage: false
+        validateStatus: false
+        label: '40'
+        value:
+        - '40'
+        excludeFilterValues: true
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    type: NATIVE_FILTER
+    description: ''
+    chartsInScope:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    tabsInScope: []
+  - id: NATIVE_FILTER-mlMNFeOh-VexRs9TbKAD-
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      creatable: true
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    name: "Ann\xE9e"
+    filterType: filter_select
+    targets:
+    - column:
+        name: annee
+      datasetUuid: aef1f1d5-850b-44b5-9b27-9e9396bf7a06
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded:
+      - 1
+      - 10
+    type: NATIVE_FILTER
+    description: ''
+    chartsInScope:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    tabsInScope: []
+  - id: NATIVE_FILTER-y0tEXUH8_hSTW32MsKA8L
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      creatable: true
+      multiSelect: true
+      searchAllOptions: true
+      inverseSelection: false
+    name: Commune
+    filterType: filter_select
+    targets:
+    - column:
+        name: nom_commune
+      datasetUuid: aef1f1d5-850b-44b5-9b27-9e9396bf7a06
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    type: NATIVE_FILTER
+    description: ''
+  - id: NATIVE_FILTER-34w_I06Lspmdkg2Uc8PGD
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      creatable: true
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    name: Type de bien
+    filterType: filter_select
+    targets:
+    - column:
+        name: type_local
+      datasetUuid: aef1f1d5-850b-44b5-9b27-9e9396bf7a06
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded:
+      - 1
+      - 10
+    type: NATIVE_FILTER
+    description: ''
+    chartsInScope:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    tabsInScope: []
+  - id: NATIVE_FILTER-cMHgyV69wp7gdga6r8dzA
+    controlValues:
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      creatable: true
+      multiSelect: true
+      searchAllOptions: false
+      inverseSelection: false
+    name: Version d'ingestion
+    filterType: filter_select
+    targets:
+    - column:
+        name: ingest_id
+      datasetUuid: aef1f1d5-850b-44b5-9b27-9e9396bf7a06
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded:
+      - 1
+      - 10
+    type: NATIVE_FILTER
+    description: ''
+    chartsInScope:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    tabsInScope: []
+theme_uuid: null
+version: 1.0.0

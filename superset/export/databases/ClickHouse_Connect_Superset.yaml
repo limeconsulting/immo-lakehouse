@@ -1,0 +1,14 @@
+database_name: ClickHouse Connect (Superset)
+sqlalchemy_uri: clickhousedb+connect://superset_ro:XXXXXXXXXX@clickhouse:8123/immo
+cache_timeout: null
+expose_in_sqllab: true
+allow_run_async: false
+allow_ctas: false
+allow_cvas: false
+allow_dml: false
+allow_file_upload: false
+extra:
+  allows_virtual_table_explore: true
+impersonate_user: false
+uuid: 1f0abcc7-ee54-45b3-800a-fbc50e6c51ea
+version: 1.0.0
