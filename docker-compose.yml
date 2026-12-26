@@ -11,6 +11,7 @@ volumes:
 
 services:
   minio:
+    restart: unless-stopped
     image: minio/minio:latest
     command: server /data --console-address ":9001"
     environment:
@@ -24,6 +25,7 @@ services:
     networks: [lake-net]
 
   nessie:
+    restart: unless-stopped
     image: ghcr.io/projectnessie/nessie:0.107.3
     depends_on:
       superset-db:
@@ -41,6 +43,7 @@ services:
     networks: [lake-net]
 
   spark:
+    restart: unless-stopped
     image: bitnamilegacy/spark:3.5.1
     environment:
       SPARK_MODE: master
@@ -50,6 +53,7 @@ services:
     networks: [lake-net]
 
   spark-worker:
+    restart: unless-stopped
     image: bitnamilegacy/spark:3.5.1
     environment:
       SPARK_MODE: worker
@@ -58,6 +62,7 @@ services:
     networks: [lake-net]
 
   clickhouse:
+    restart: unless-stopped
     image: clickhouse/clickhouse-server:latest
     environment:
       CLICKHOUSE_USER: immo
@@ -75,6 +80,7 @@ services:
     networks: [lake-net]
 
   superset-db:
+    restart: unless-stopped
     image: postgres:16
     environment:
       POSTGRES_DB: superset
@@ -90,6 +96,7 @@ services:
     networks: [lake-net]
 
   superset:
+    restart: unless-stopped
     build:
       context: ./superset
       dockerfile: Dockerfile
